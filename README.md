@@ -39,11 +39,13 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 python -m pytest -q
+```
 
 ## Ejemplos
 ```powershell
 python examples/cancellation_demo.py
 python examples/derivative_convergence.py
+```
 
 ### v0.2
 Operadores de diferencias finitas de segundo orden. Ejecute `python examples/derivative_convergence.py`.
@@ -71,3 +73,24 @@ python examples/nonlinear_system_demo.py
 python examples/nonlinear_poisson_1d.py
 python -m pytest -q
 ```
+
+## Actividad 1: difusión estacionaria
+
+El ejemplo [activity1_diffusion.py](examples/activity1_diffusion.py) ejecuta el caso
+manufacturado y el caso físico con conductividad variable.
+
+```powershell
+python examples/activity1_diffusion.py
+python -m pytest -q tests/test_diffusion_stationary.py
+```
+
+El estudio genera:
+
+- [tabla de convergencia](reports/actividad1_convergence.csv);
+- [soluciones manufacturada y numérica](figures/actividad1_manufacturada.png);
+- [estudio log-log](figures/actividad1_convergencia.png);
+- [perfil físico](figures/actividad1_fisico.png).
+
+El ensamblaje usa conductividad armónica en las interfaces por defecto.
+También puede solicitarse media aritmética mediante el parámetro
+`interface_method="arithmetic"`.
